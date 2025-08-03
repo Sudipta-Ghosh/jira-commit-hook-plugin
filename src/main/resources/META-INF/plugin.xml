@@ -1,0 +1,33 @@
+<idea-plugin>
+    <id>org.example.jira-commit-hook-plugin</id>
+    <name>Jira Commit Hook Plugin</name>
+    <vendor email="support@example.com" url="http://www.example.com">Example Corp</vendor>
+    <description><![CDATA[
+        A plugin that provides git pre-receive hook functionality to validate Jira story status.
+        Ensures that commits reference Jira stories that are assigned to the current user and have "In Progress" status.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.vcs</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Configuration UI -->
+        <applicationConfigurable
+                parentId="tools"
+                instance="org.example.config.JiraConfigurable"
+                id="org.example.config.JiraConfigurable"
+                displayName="Jira Commit Hook"/>
+
+        <!-- VCS Checker -->
+        <checkinHandlerFactory implementation="org.example.vcs.JiraCheckinHandlerFactory"/>
+    </extensions>
+
+    <actions>
+        <action id="org.example.actions.ValidateJiraAction"
+                class="org.example.actions.ValidateJiraAction"
+                text="Validate Jira Story"
+                description="Validate Jira story status for current commit">
+            <add-to-group group-id="Vcs.Operations.Popup" anchor="after" relative-to-action="Vcs.Operations.Popup.Annotate"/>
+        </action>
+    </actions>
+</idea-plugin>
